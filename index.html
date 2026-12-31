@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://quranforheart.com/images/quran-preview-v2.jpg">
 
   <!-- Favicon -->
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <!-- Preload key assets -->
@@ -124,6 +124,22 @@
       text-align: center;
     }
     nav a:hover { background: rgba(246, 222, 174, .12); color: var(--gold); }
+    a.brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+      text-decoration: none;
+    }
+    a.brand-logo:hover { text-decoration: none; }
+    a.brand-logo img {
+      display: block;
+      height: 36px;
+      width: auto;
+    }
 
     .hero {
       position: relative;
@@ -437,21 +453,26 @@
 
     .header-inner {
       max-width: 1200px;
-      height: var(--nav-height);
+      min-height: var(--nav-height);
       margin: 0 auto;
       padding: .35rem .5rem .45rem;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: .2rem;
+      gap: .2rem .35rem;
     }
     .header-inner > nav {
-      width: 100%;
+      width: auto;
       min-height: 44px;
       padding: 0;
+      flex: 0 1 auto;
       flex-wrap: nowrap;
       white-space: nowrap;
+    }
+    .header-social {
+      flex: 1 0 100%;
     }
     .social-links {
       display: flex;
@@ -517,6 +538,8 @@
     @media (min-width: 700px) {
       .header-inner {
         flex-direction: row;
+        flex-wrap: nowrap;
+        height: var(--nav-height);
         padding: 0 1.5rem;
         gap: 1.5rem;
       }
@@ -524,6 +547,12 @@
         width: auto;
         margin: 0;
         gap: .15rem;
+      }
+      .header-social {
+        flex: none;
+      }
+      a.brand-logo img {
+        height: 42px;
       }
       .header-social {
         gap: .6rem;
@@ -631,6 +660,9 @@
        Resized and converted to WebP. -->
   <header class="site-header">
     <div class="header-inner">
+    <a class="brand-logo" href="/">
+      <img src="images/logo.png" srcset="images/logo.png 512w, images/logo@2x.png 627w" sizes="42px" width="44" height="42" alt="Quran For Heart logo">
+    </a>
     <nav>
       <a href="#start-reading">Start Reading</a>
       <a href="#faq">FAQs</a>
@@ -737,5 +769,6 @@
     </div>
     <div class="footer-copy">Built with ❤️ • Quran For Heart • <a href="surahs_full.html">Explore All Surahs</a></div>
   </footer>
+<script data-goatcounter="https://quranforheart.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
