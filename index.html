@@ -36,7 +36,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap">
 
   <style>
     :root {
@@ -49,6 +49,7 @@
       --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --arabic: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      --urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif;
       --nav-height: 96px;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -213,19 +214,81 @@
       text-wrap: balance;
       text-shadow: 0 3px 28px rgba(0, 0, 0, .45);
     }
+    .hero-feature {
+      display: grid;
+      gap: 1.35rem;
+      justify-items: center;
+      margin: 0 auto;
+      max-width: 860px;
+    }
+    .hero-video {
+      position: relative;
+      width: min(188px, 54vw);
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border: 1px solid rgba(246, 222, 174, .28);
+      border-radius: 18px;
+      background: #0d1d22;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
+    }
+    .hero-video .video-link { border-radius: 18px; }
+    .hero-video-caption {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: .7rem .55rem .75rem;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      pointer-events: none;
+    }
+    .hero-video .video-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 12, 17, 0) 52%, rgba(5, 12, 17, .72) 100%);
+      pointer-events: none;
+    }
     .hero-verse {
       margin: 0 auto;
       max-width: 780px;
     }
-    .hero-verse p {
+    .hero-verse .hero-ar {
       font-family: var(--arabic);
-      font-size: clamp(1.65rem, 6.6vw, 2.15rem);
+      font-size: clamp(1.45rem, 5.8vw, 2rem);
       line-height: 2.05;
       color: var(--gold);
-      margin: 0 0 .6rem;
+      margin: 0 0 .7rem;
       padding: .15em 0 .3em;
       text-shadow: 0 2px 14px rgba(0, 0, 0, .65);
       text-wrap: balance;
+    }
+    .hero-verse .hero-en {
+      margin: 0 auto .7rem;
+      max-width: 38rem;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
+      text-wrap: pretty;
+    }
+    .hero-verse .hero-ur {
+      margin: 0 auto .75rem;
+      max-width: 38rem;
+      color: var(--gold);
+      font-family: var(--urdu);
+      font-size: clamp(1.12rem, 4.2vw, 1.45rem);
+      font-weight: 400;
+      line-height: 2.15;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
     }
     .hero-verse figcaption {
       color: var(--gold);
@@ -233,6 +296,16 @@
       font-weight: 500;
       letter-spacing: .12em;
     }
+    .hero-credit {
+      margin: .7rem auto 0;
+      max-width: 36rem;
+      color: rgba(211, 217, 213, .82);
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.55;
+    }
+    .hero-credit a { color: inherit; }
     .welcome {
       max-width: 620px;
       margin: 2.5rem auto 0;
@@ -457,12 +530,18 @@
       padding: .8rem .75rem .85rem;
       color: var(--text);
       font-family: var(--serif);
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       font-weight: 600;
       line-height: 1.2;
       text-align: center;
       text-wrap: balance;
       overflow-wrap: break-word;
+    }
+    .video-title-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .video-card iframe {
       position: absolute;
@@ -519,13 +598,30 @@
         font-size: clamp(5rem, 8vw, 7.5rem);
         margin-bottom: 2.5rem;
       }
+      .hero-feature.has-video {
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: center;
+        gap: 2.25rem;
+        max-width: 980px;
+      }
+      .hero-feature.has-video .hero-verse { text-align: left; }
+      .hero-feature.has-video .hero-ar,
+      .hero-feature.has-video .hero-ur { text-align: right; }
+      .hero-feature.has-video .hero-credit {
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none;
+      }
+      .hero-video { width: 220px; }
       .hero-verse {
         max-width: 850px;
       }
-      .hero-verse p {
-        font-size: clamp(2rem, 3.2vw, 2.85rem);
+      .hero-verse .hero-ar {
+        font-size: clamp(1.85rem, 3vw, 2.55rem);
         line-height: 1.95;
       }
+      .hero-verse .hero-en { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+      .hero-verse .hero-ur { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
       .welcome {
         max-width: 700px;
         margin-top: 3rem;
@@ -562,6 +658,12 @@
       }
       .video-card { border-radius: 18px; }
       .video-title { font-size: 1.45rem; padding: 1rem 1rem 1.1rem; }
+      .hero-feature.has-video .hero-en,
+      .hero-feature.has-video .hero-ur {
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none;
+      }
       .video-play { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
       .faq { padding-top: 1rem; }
       .faq > h2 { margin-bottom: 3.5rem; }
@@ -824,10 +926,24 @@
       <div class="hero-content">
         <div class="ornament" aria-hidden="true"><span></span></div>
         <h1>Quran For Heart</h1>
-        <figure class="hero-verse">
-          <p lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
-          <figcaption>Surah Ar-Ra'd <span dir="ltr">13:28</span></figcaption>
-        </figure>
+        <!-- HERO:START -->
+        <div class="hero-feature has-video">
+          <figure class="hero-video video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/CnF_g-9Sfsg" data-video-id="CnF_g-9Sfsg" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 28, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/CnF_g-9Sfsg/hqdefault.jpg" alt="" width="480" height="360" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="hero-video-caption">Today's featured reminder</span>
+            </a>
+          </figure>
+          <figure class="hero-verse">
+            <p class="hero-ar" lang="ar" dir="rtl">ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ</p>
+            <p class="hero-en" lang="en">Allah is Kind towards His worshipers. He provides for whomever He wills. He is the Powerful, the Honorable.</p>
+            <p class="hero-ur" lang="ur" dir="rtl">اللہ تعالیٰ (دنیا میں) اپنے بندوں پر مہربان ہے جس کو (جس قدر) چاہتا ہے روزی دیتا ہے اور وہ قوت والا اور زبر دست ہے۔</p>
+            <figcaption>Surah Ash-Shura <span dir="ltr">42:19</span></figcaption>
+            <p class="hero-credit">English: Talal Itani, The Clear Quran (Allah edition), reproduced unmodified, <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-ND 4.0</a>. Urdu: Maulana Ashraf Ali Thanwi, Bayan-ul-Quran. Arabic: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Project</a>.</p>
+          </figure>
+        </div>
+      <!-- HERO:END -->
         <section class="welcome">
       <p>
         Welcome 🌿 This is a peaceful space to explore the <strong>wisdom</strong>, 
@@ -844,45 +960,45 @@
       <!-- VIDEOS:START -->
         <ul class="video-grid">
           <li class="video-card">
-            <a class="video-link" href="https://www.youtube.com/shorts/B5doiWThA1o" data-video-id="B5doiWThA1o" target="_blank" rel="noopener noreferrer" aria-label="Play video: January 1, 2027">
+            <a class="video-link" href="https://www.youtube.com/shorts/B5doiWThA1o" data-video-id="B5doiWThA1o" target="_blank" rel="noopener noreferrer" aria-label="Play video: Surah At-Tin 95:6 — Never Tire of Doing Good, Allah&#x27;s Reward Never Ends #Shorts">
               <img class="video-thumb" src="https://i.ytimg.com/vi/B5doiWThA1o/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">January 1, 2027</span>
+              <span class="video-title"><span class="video-title-text">Surah At-Tin 95:6 — Never Tire of Doing Good, Allah&#x27;s Reward Never Ends #Shorts</span></span>
             </a>
           </li>
           <li class="video-card">
-            <a class="video-link" href="https://www.youtube.com/shorts/7ww73PxzKZc" data-video-id="7ww73PxzKZc" target="_blank" rel="noopener noreferrer" aria-label="Play video: January 1, 2027">
+            <a class="video-link" href="https://www.youtube.com/shorts/7ww73PxzKZc" data-video-id="7ww73PxzKZc" target="_blank" rel="noopener noreferrer" aria-label="Play video: Feel Like No One Hears You? Allah Is Near | Surah Al-Baqarah 2:186 #Shorts">
               <img class="video-thumb" src="https://i.ytimg.com/vi/7ww73PxzKZc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">January 1, 2027</span>
+              <span class="video-title"><span class="video-title-text">Feel Like No One Hears You? Allah Is Near | Surah Al-Baqarah 2:186 #Shorts</span></span>
             </a>
           </li>
           <li class="video-card">
             <a class="video-link" href="https://www.youtube.com/shorts/R8jJPrPlQ6Q" data-video-id="R8jJPrPlQ6Q" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 31, 2026">
               <img class="video-thumb" src="https://i.ytimg.com/vi/R8jJPrPlQ6Q/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">December 31, 2026</span>
+              <span class="video-title"><span class="video-title-text">December 31, 2026</span></span>
             </a>
           </li>
           <li class="video-card">
             <a class="video-link" href="https://www.youtube.com/shorts/wXTJVjyIGf4" data-video-id="wXTJVjyIGf4" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 31, 2026">
               <img class="video-thumb" src="https://i.ytimg.com/vi/wXTJVjyIGf4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">December 31, 2026</span>
+              <span class="video-title"><span class="video-title-text">December 31, 2026</span></span>
             </a>
           </li>
           <li class="video-card">
             <a class="video-link" href="https://www.youtube.com/shorts/zvb61kt5vrc" data-video-id="zvb61kt5vrc" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 31, 2026">
               <img class="video-thumb" src="https://i.ytimg.com/vi/zvb61kt5vrc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">December 31, 2026</span>
+              <span class="video-title"><span class="video-title-text">December 31, 2026</span></span>
             </a>
           </li>
           <li class="video-card">
             <a class="video-link" href="https://www.youtube.com/shorts/9luYZKFkgaU" data-video-id="9luYZKFkgaU" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 30, 2026">
               <img class="video-thumb" src="https://i.ytimg.com/vi/9luYZKFkgaU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true"></span>
-              <span class="video-title">December 30, 2026</span>
+              <span class="video-title"><span class="video-title-text">December 30, 2026</span></span>
             </a>
           </li>
         </ul>
@@ -966,18 +1082,17 @@
     <div class="footer-copy">Built with ❤️ • Quran For Heart • <a href="surahs_full.html">Explore All Surahs</a></div>
   </footer>
 <script>
-  /* Latest Videos: play a video on the page when its thumbnail is tapped. */
+  /* Play a homepage video on the page when its thumbnail is tapped. */
   (function () {
-    var grid = document.querySelector('#videos .video-grid');
-    if (!grid) return;
-    grid.addEventListener('click', function (event) {
+    document.addEventListener('click', function (event) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var link = event.target.closest('a.video-link');
       if (!link) return;
+      var card = link.closest('.hero-video, #videos .video-card');
+      if (!card) return;
       var id = link.getAttribute('data-video-id');
       if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
       event.preventDefault();
-      var card = link.parentNode;
       var frame = document.createElement('iframe');
       frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
       frame.title = (link.getAttribute('aria-label') || 'YouTube video').replace(/^Play video: /, '');
