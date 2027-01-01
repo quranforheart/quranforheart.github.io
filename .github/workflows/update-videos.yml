@@ -2,8 +2,10 @@ name: Update Latest Videos
 
 on:
   schedule:
-    # Every 6 hours (UTC)
+    # Every 6 hours (UTC). GitHub can delay or drop scheduled runs, so a
+    # second slot 90 minutes later acts as a catch-up if the first is missed.
     - cron: "17 */6 * * *"
+    - cron: "47 1,7,13,19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,12 +18,25 @@ concurrency:
 jobs:
   update-videos:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
 
       - name: Update the Latest Videos section from the YouTube feed
-        run: python3 scripts/update_videos.py
+        run: |
+          attempt=1
+          while [ "$attempt" -le 3 ]; do
+            if python3 scripts/update_videos.py; then
+              exit 0
+            fi
+            echo "Update attempt $attempt failed."
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep $((attempt * 30))
+            attempt=$((attempt + 1))
+          done
 
       - name: Commit if the videos changed
         run: |
@@ -33,4 +48,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
           git commit -m "Update Latest Videos from YouTube feed"
-          git push
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; rebasing and retrying."
+            git pull --rebase origin main
+            sleep $((attempt * 5))
+          done
+          exit 1
