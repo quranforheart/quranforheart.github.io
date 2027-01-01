@@ -367,7 +367,135 @@
       to { transform: scale(1.07); }
     }
 
+
+    /* Latest Videos */
+    .videos { padding-top: 4rem; padding-bottom: 3.5rem; text-align: center; }
+    .videos > h2 { margin-bottom: .75rem; }
+    .videos-intro {
+      max-width: 34rem;
+      margin: 0 auto 2rem;
+      font-size: 1.0625rem;
+    }
+    .video-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .9rem;
+    }
+    .video-card {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border: 1px solid rgba(246, 222, 174, .22);
+      border-radius: 16px;
+      background: #0d1d22;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+      transition: border-color .3s ease, transform .3s ease;
+    }
+    .video-card:hover { border-color: rgba(246, 222, 174, .55); }
+    a.video-link {
+      position: absolute;
+      inset: 0;
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.video-link:focus-visible { outline-offset: -4px; border-radius: 16px; }
+    .video-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .6s ease;
+    }
+    .video-card:hover .video-thumb { transform: scale(1.04); }
+    .video-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 12, 17, 0) 45%, rgba(5, 12, 17, .55) 72%, rgba(5, 12, 17, .9) 100%);
+      pointer-events: none;
+    }
+    .video-play {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 54px;
+      height: 54px;
+      margin: -27px 0 0 -27px;
+      border: 1px solid rgba(246, 222, 174, .7);
+      border-radius: 50%;
+      background: rgba(9, 20, 25, .62);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+      transition: background-color .25s ease, transform .25s ease;
+    }
+    .video-play::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -9px 0 0 -6px;
+      border-style: solid;
+      border-width: 9px 0 9px 15px;
+      border-color: transparent transparent transparent var(--gold);
+    }
+    .video-card:hover .video-play { background: rgba(246, 222, 174, .22); transform: scale(1.06); }
+    .video-title {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: .8rem .75rem .85rem;
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .video-card iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .videos-empty { margin: 0; }
+    .videos-more { margin: 2rem 0 0; }
+    a.videos-all {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 52px;
+      padding: .8rem 1.8rem;
+      border: 1px solid rgba(246, 222, 174, .48);
+      border-radius: 999px;
+      background: rgba(255, 253, 245, .045);
+      color: var(--gold);
+      font-size: .95rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    a.videos-all:hover { background: rgba(246, 222, 174, .13); color: var(--text); }
+
     @media (max-width: 360px) {
+
+      .video-title { font-size: 1.05rem; padding-inline: .5rem; }
+      .video-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
       .site-header nav { padding-inline: .4rem; gap: 0; }
       nav a { padding-inline: .4rem; font-size: .75rem; }
     }
@@ -423,6 +551,18 @@
         padding: 1.4rem 1.8rem;
         font-size: 1rem;
       }
+
+      .videos { padding-top: 5.5rem; padding-bottom: 5rem; }
+      .videos-intro { margin-bottom: 2.75rem; font-size: 1.125rem; }
+      .video-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .video-card { border-radius: 18px; }
+      .video-title { font-size: 1.45rem; padding: 1rem 1rem 1.1rem; }
+      .video-play { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
       .faq { padding-top: 1rem; }
       .faq > h2 { margin-bottom: 3.5rem; }
       .faq-grid {
@@ -574,6 +714,7 @@
         animation: none !important;
         transition: none !important;
       }
+      .video-card:hover .video-thumb, .video-card:hover .video-play { transform: none; }
       a.cta-link:hover { transform: none; }
     }
   </style>
@@ -664,6 +805,7 @@
       <img src="images/logo.png" srcset="images/logo.png 512w, images/logo@2x.png 627w" sizes="42px" width="44" height="42" alt="Quran For Heart logo">
     </a>
     <nav>
+      <a href="#videos">Videos</a>
       <a href="#start-reading">Start Reading</a>
       <a href="#faq">FAQs</a>
       <a href="surahs_full.html">Surah Backgrounds</a>
@@ -695,6 +837,60 @@
     </section>
       </div>
     </div>
+
+    <section id="videos" class="content-section videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Latest Videos</h2>
+      <p class="videos-intro">Short Quran reminders from our YouTube channel. Tap a video to play it here.</p>
+      <!-- VIDEOS:START -->
+        <ul class="video-grid">
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/wXTJVjyIGf4" data-video-id="wXTJVjyIGf4" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 31, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/wXTJVjyIGf4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 31, 2026</span>
+            </a>
+          </li>
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/zvb61kt5vrc" data-video-id="zvb61kt5vrc" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 31, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/zvb61kt5vrc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 31, 2026</span>
+            </a>
+          </li>
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/9luYZKFkgaU" data-video-id="9luYZKFkgaU" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 30, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/9luYZKFkgaU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 30, 2026</span>
+            </a>
+          </li>
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/y69X5xgLKI8" data-video-id="y69X5xgLKI8" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 30, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/y69X5xgLKI8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 30, 2026</span>
+            </a>
+          </li>
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/wsshBjPIxKs" data-video-id="wsshBjPIxKs" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 30, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/wsshBjPIxKs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 30, 2026</span>
+            </a>
+          </li>
+          <li class="video-card">
+            <a class="video-link" href="https://www.youtube.com/shorts/fItiVUe5EHg" data-video-id="fItiVUe5EHg" target="_blank" rel="noopener noreferrer" aria-label="Play video: December 29, 2026">
+              <img class="video-thumb" src="https://i.ytimg.com/vi/fItiVUe5EHg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"></span>
+              <span class="video-title">December 29, 2026</span>
+            </a>
+          </li>
+        </ul>
+      <!-- VIDEOS:END -->
+      <p class="videos-more">
+        <a class="videos-all" href="https://www.youtube.com/@quran4heart/shorts" target="_blank" rel="noopener noreferrer">See all on YouTube</a>
+      </p>
+    </section>
 
     <section id="start-reading" class="content-section reading">
       <div class="reading-intro">
@@ -769,6 +965,30 @@
     </div>
     <div class="footer-copy">Built with ❤️ • Quran For Heart • <a href="surahs_full.html">Explore All Surahs</a></div>
   </footer>
+<script>
+  /* Latest Videos: play a video on the page when its thumbnail is tapped. */
+  (function () {
+    var grid = document.querySelector('#videos .video-grid');
+    if (!grid) return;
+    grid.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest('a.video-link');
+      if (!link) return;
+      var id = link.getAttribute('data-video-id');
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      event.preventDefault();
+      var card = link.parentNode;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      frame.title = (link.getAttribute('aria-label') || 'YouTube video').replace(/^Play video: /, '');
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      card.replaceChild(frame, link);
+      frame.focus();
+    });
+  })();
+</script>
 <script data-goatcounter="https://quranforheart.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
