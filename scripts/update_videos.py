@@ -12,6 +12,7 @@ import html
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -27,24 +28,30 @@ NS = {
     "yt": "http://www.youtube.com/xml/schemas/2015",
 }
 
+# Transient YouTube / network failures. Keep retrying long enough to ride out a
+# short outage; a 30-second window was not enough for the 503 on 2027-01-01.
+FETCH_ATTEMPTS = 6
+RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "index.html")
 
 
-def fetch_feed():
-    last_error = None
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(
-                FEED_URL,
-                headers={"User-Agent": "quranforheart.com video updater"},
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return resp.read()
-        except Exception as exc:  # network error, HTTP error, timeout
-            last_error = exc
-            time.sleep(5 * (attempt + 1))
-    raise SystemExit("Could not fetch YouTube feed: %s" % last_error)
+def _looks_like_feed(data):
+    head = data.lstrip()[:200].lower()
+    return head.startswith(b"<?xml") or head.startswith(b"<feed")
+
+
+def fetch_feed_once():
+    req = urllib.request.Request(
+        FEED_URL,
+        headers={"User-Agent": "quranforheart.com video updater"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = resp.read()
+    if not data or not _looks_like_feed(data):
+        raise ValueError("YouTube feed did not return XML")
+    return data
 
 
 def parse_feed(data):
@@ -69,6 +76,31 @@ def parse_feed(data):
             url = "https://www.youtube.com/watch?v=" + vid
         videos.append({"id": vid, "title": title, "url": url})
     return videos[:MAX_VIDEOS]
+
+
+def load_videos():
+    last_error = None
+    for attempt in range(FETCH_ATTEMPTS):
+        try:
+            videos = parse_feed(fetch_feed_once())
+            if not videos:
+                raise ValueError("YouTube feed contained no videos")
+            return videos
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in RETRYABLE_HTTP:
+                break
+        except Exception as exc:  # network error, timeout, bad XML, empty feed
+            last_error = exc
+        if attempt < FETCH_ATTEMPTS - 1:
+            delay = min(60, 5 * (2 ** attempt))
+            print(
+                "YouTube feed failed (%s); retrying in %ss (%d/%d)"
+                % (last_error, delay, attempt + 1, FETCH_ATTEMPTS),
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+    raise SystemExit("Could not fetch YouTube feed: %s" % last_error)
 
 
 def render(videos):
@@ -109,7 +141,7 @@ def main():
     if end < start:
         raise SystemExit("VIDEOS markers are in the wrong order")
 
-    videos = parse_feed(fetch_feed())
+    videos = load_videos()
     block = "\n" + render(videos) + "\n" + "      "
     updated = page[:start] + block + page[end:]
 
