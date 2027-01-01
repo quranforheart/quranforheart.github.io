@@ -23,7 +23,7 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
-      - name: Update the Latest Videos section from the YouTube feed
+      - name: Update Latest Videos and the featured hero verse
         run: |
           attempt=1
           while [ "$attempt" -le 3 ]; do
@@ -38,7 +38,7 @@ jobs:
             attempt=$((attempt + 1))
           done
 
-      - name: Commit if the videos changed
+      - name: Commit if the homepage changed
         run: |
           if git diff --quiet -- index.html; then
             echo "No changes to commit."
@@ -47,7 +47,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Update Latest Videos from YouTube feed"
+          git commit -m "Update Latest Videos and featured verse from YouTube feed"
           for attempt in 1 2 3; do
             if git push; then
               exit 0

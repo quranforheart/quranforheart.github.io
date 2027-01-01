@@ -1,0 +1,5 @@
+{
+  "pin_video_id": "",
+  "pin_verse": "",
+  "comment": "Leave both fields empty for automatic selection. Set pin_video_id to a YouTube video id to feature that upload. Set pin_verse to a reference such as 13:28 to force that verse. If both are set, the pinned video is shown with the pinned verse."
+}
