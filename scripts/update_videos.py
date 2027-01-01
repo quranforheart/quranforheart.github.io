@@ -351,8 +351,10 @@ def render_hero(feature, catalog):
         '<a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" '
         'rel="noopener noreferrer">CC BY-ND 4.0</a>. '
         "Urdu: Maulana Ashraf Ali Thanwi, Bayan-ul-Quran. "
-        'Arabic: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">'
-        "Tanzil Project</a>.</p>",
+        'Arabic: Tanzil Project Uthmani text, reproduced verbatim, '
+        '<a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">tanzil.net</a>, '
+        '<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" '
+        'rel="noopener noreferrer">CC BY 3.0</a>.</p>',
         indent + "  </figure>",
         indent + "</div>",
     ]

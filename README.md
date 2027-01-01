@@ -34,6 +34,6 @@ Then run the workflow **Update Latest Videos** from the Actions tab, or wait for
 
 - English: Talal Itani, The Clear Quran (Allah edition), CC BY-ND 4.0, reproduced unmodified
 - Urdu: Maulana Ashraf Ali Thanwi, Bayan-ul-Quran, public domain
-- Arabic: Tanzil Uthmani text
+- Arabic: Tanzil Project Uthmani text, CC BY 3.0, reproduced verbatim, with a link to https://tanzil.net
 
 The verse texts are stored in `data/verses.json`. See `data/sources/README.md` for provenance.

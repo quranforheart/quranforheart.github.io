@@ -23,8 +23,10 @@ calling a translation website at runtime.
 
 - File: `quran-uthmani-tanzil.txt`
 - Source: https://tanzil.net
-- License: Creative Commons Attribution 3.0
+- License: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Tanzil terms allow use on any website if the source is named and tanzil.net is linked. Changing the text is not allowed.
 - The Arabic text is reproduced verbatim, including the Tanzil copyright notice in the source file.
+- The homepage credit names Tanzil Project, links to tanzil.net, and links to CC BY 3.0.
 
 Rebuild `data/verses.json` after replacing a source file:
 
