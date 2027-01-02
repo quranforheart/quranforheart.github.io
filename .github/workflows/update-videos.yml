@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Update Latest Videos and the featured hero verse
         run: |
@@ -38,15 +40,18 @@ jobs:
             attempt=$((attempt + 1))
           done
 
-      - name: Commit if the homepage changed
+      - name: Refresh sitemap lastmod dates
+        run: python3 scripts/generate_sitemap.py
+
+      - name: Commit if the homepage or sitemap changed
         run: |
-          if git diff --quiet -- index.html; then
+          if git diff --quiet -- index.html sitemap.xml; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html sitemap.xml
           git commit -m "Update Latest Videos and featured verse from YouTube feed"
           for attempt in 1 2 3; do
             if git push; then

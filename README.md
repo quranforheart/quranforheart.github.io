@@ -37,3 +37,14 @@ Then run the workflow **Update Latest Videos** from the Actions tab, or wait for
 - Arabic: Tanzil Project Uthmani text, CC BY 3.0, reproduced verbatim, with a link to https://tanzil.net
 
 The verse texts are stored in `data/verses.json`. See `data/sources/README.md` for provenance.
+
+## Sitemap
+
+`scripts/generate_sitemap.py` writes `sitemap.xml` for the public pages: the homepage, the surah list, surah summaries 1–70, and the poem page. Each `<lastmod>` is the latest git commit date for that file.
+
+The sitemap is regenerated:
+
+- on every push to `main` (`.github/workflows/update-sitemap.yml`)
+- when the Latest Videos workflow updates the homepage
+
+`robots.txt` allows all crawlers and points to `https://quranforheart.com/sitemap.xml`.
