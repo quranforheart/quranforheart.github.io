@@ -130,7 +130,7 @@ def restyle_surahs_full():
       <div class="card toolbar">
         <div>
           <label class="search-label" for="surah-search">Search surahs</label>
-          <input class="search-input" id="surah-search" type="search" placeholder="Search by number or name, e.g. 36 or Ya-Sin" autocomplete="off">
+          <input class="search-input" id="surah-search" type="search" placeholder="Number or name, e.g. 36" autocomplete="off">
           <p class="search-status" id="search-status" role="status"></p>
         </div>
         <div>

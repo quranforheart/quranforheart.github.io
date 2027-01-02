@@ -12,7 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  /* Mobile header wraps onto three rows, so hash targets need extra offset. */
+  scroll-padding-top: 164px;
   background: var(--bg);
 }
 body {
@@ -279,7 +280,10 @@ h2 {
   display: grid;
   gap: .75rem;
 }
-.surah-list li { margin: 0; }
+.surah-list li {
+  margin: 0;
+  scroll-margin-top: 164px;
+}
 .surah-list a {
   display: flex;
   align-items: center;
@@ -405,6 +409,8 @@ footer .footer-social a.social-link:hover {
 
 @media (min-width: 700px) {
   :root { --nav-height: 72px; }
+  html { scroll-padding-top: calc(var(--nav-height) + 16px); }
+  .surah-list li { scroll-margin-top: calc(var(--nav-height) + 16px); }
   .header-inner {
     flex-direction: row;
     flex-wrap: nowrap;
